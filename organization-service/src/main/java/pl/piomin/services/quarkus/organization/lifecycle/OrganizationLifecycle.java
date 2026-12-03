@@ -41,16 +41,16 @@ public class OrganizationLifecycle {
                                 .setPort(port)
                                 .setAddress("localhost")
                                 .setName(appName)
-                                .setId(appName  + "-" + port),
-                        result -> logger.infof("Service %s-%d registered", appName, port));
+                                .setId(appName + "-" + port))
+                        .onComplete(result -> logger.infof("Service %s-%d registered", appName, port));
             }, 3000, TimeUnit.MILLISECONDS);
         }
     }
 
     void onStop(@Observes ShutdownEvent ev) {
         if (consulClient.isResolvable()) {
-            consulClient.get().deregisterService(appName + "-" + port,
-                    result -> logger.infof("Service %s-%d deregistered", appName, port));
+            consulClient.get().deregisterService(appName + "-" + port)
+                    .onComplete(result -> logger.infof("Service %s-%d deregistered", appName, port));
         }
     }
 }
