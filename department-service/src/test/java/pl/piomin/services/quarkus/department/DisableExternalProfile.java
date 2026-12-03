@@ -14,6 +14,6 @@ public class DisableExternalProfile implements QuarkusTestProfile {
                 "quarkus.consul-config.enabled", "false",
                 "department.name", "abc",
                 "quarkus.datasource.db-kind", "h2",
-                "quarkus.hibernate-orm.database.generation", "drop-and-create");
+                "quarkus.hibernate-orm.schema-management.strategy", "drop-and-create");
     }
 }
